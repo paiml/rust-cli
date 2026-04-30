@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "examples/1-first-cli",
+    "examples/2-clap-intro",
+    "examples/3-modules",
+    "examples/4-subcommands",
+    "examples/5-complex-args",
+    "examples/6-env-vars",
+    "examples/7-logging",
+    "examples/8-error-handling",
+    "datactl",
+]
+resolver = "2"
