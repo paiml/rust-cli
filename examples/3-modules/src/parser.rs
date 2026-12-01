@@ -10,5 +10,10 @@ pub fn analyze(content: &str) -> FileStats {
     let non_empty_lines = content.lines().filter(|l| !l.trim().is_empty()).count();
     let words = content.split_whitespace().count();
     let bytes = content.len();
-    FileStats { lines, words, bytes, non_empty_lines }
+    FileStats {
+        lines,
+        words,
+        bytes,
+        non_empty_lines,
+    }
 }
