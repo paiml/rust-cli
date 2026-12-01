@@ -5,7 +5,10 @@ use clap::Parser;
 use log::{debug, error, info, warn};
 
 #[derive(Parser)]
-#[command(name = "logging", about = "Process a file with logging (set RUST_LOG=debug for full output)")]
+#[command(
+    name = "logging",
+    about = "Process a file with logging (set RUST_LOG=debug for full output)"
+)]
 struct Args {
     /// Path to a text file to process
     file: String,

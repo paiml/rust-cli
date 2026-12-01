@@ -2,11 +2,16 @@ use crate::reader::Dataset;
 use anyhow::Result;
 
 pub fn print_summary(dataset: &Dataset) -> Result<()> {
-    println!("{:<20} {:>8} {:>12} {:>12}", "column", "count", "min", "max");
+    println!(
+        "{:<20} {:>8} {:>12} {:>12}",
+        "column", "count", "min", "max"
+    );
     println!("{}", "-".repeat(56));
 
     for (col_idx, header) in dataset.headers.iter().enumerate() {
-        let values: Vec<&str> = dataset.rows.iter()
+        let values: Vec<&str> = dataset
+            .rows
+            .iter()
             .map(|row| row.get(col_idx).map(|s| s.as_str()).unwrap_or(""))
             .filter(|v| !v.is_empty())
             .collect();
@@ -31,14 +36,19 @@ pub fn print_summary(dataset: &Dataset) -> Result<()> {
     Ok(())
 }
 
-pub fn filter_rows<'a>(dataset: &'a Dataset, column: &str, value: &str) -> Result<Vec<&'a Vec<String>>> {
-    let idx = dataset.column_index(column)
-        .ok_or_else(|| {
-            let available = dataset.headers.join(", ");
-            anyhow::anyhow!("Column '{column}' not found. Available columns: {available}")
-        })?;
+pub fn filter_rows<'a>(
+    dataset: &'a Dataset,
+    column: &str,
+    value: &str,
+) -> Result<Vec<&'a Vec<String>>> {
+    let idx = dataset.column_index(column).ok_or_else(|| {
+        let available = dataset.headers.join(", ");
+        anyhow::anyhow!("Column '{column}' not found. Available columns: {available}")
+    })?;
 
-    let matches: Vec<&Vec<String>> = dataset.rows.iter()
+    let matches: Vec<&Vec<String>> = dataset
+        .rows
+        .iter()
         .filter(|row| row.get(idx).map(|v| v == value).unwrap_or(false))
         .collect();
 
