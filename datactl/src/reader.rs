@@ -57,7 +57,10 @@ fn load_json(path: &Path) -> Result<Dataset> {
         .ok_or_else(|| anyhow::anyhow!("JSON must be an array of objects"))?;
 
     if array.is_empty() {
-        return Ok(Dataset { headers: vec![], rows: vec![] });
+        return Ok(Dataset {
+            headers: vec![],
+            rows: vec![],
+        });
     }
 
     let headers: Vec<String> = array[0]
