@@ -6,7 +6,10 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 
 #[derive(Parser)]
-#[command(name = "complex-args", about = "Show file lines with output format control")]
+#[command(
+    name = "complex-args",
+    about = "Show file lines with output format control"
+)]
 struct Args {
     /// Path to the input file
     file: String,

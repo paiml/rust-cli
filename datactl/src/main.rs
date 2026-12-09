@@ -93,7 +93,11 @@ fn main() -> Result<()> {
             stats::print_summary(&dataset)?;
         }
 
-        Commands::Filter { file, column, value } => {
+        Commands::Filter {
+            file,
+            column,
+            value,
+        } => {
             let dataset = reader::load(&file)?;
             let rows = stats::filter_rows(&dataset, &column, &value)?;
             println!("{}", dataset.headers.join(","));
@@ -102,7 +106,11 @@ fn main() -> Result<()> {
             }
         }
 
-        Commands::Export { file, format, output } => {
+        Commands::Export {
+            file,
+            format,
+            output,
+        } => {
             let dataset = reader::load(&file)?;
             match format {
                 ExportFormat::Csv => export::to_csv(&dataset, output.as_deref())?,
