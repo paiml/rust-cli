@@ -101,7 +101,7 @@ cargo run -p datactl -- export data.json --format csv
 
 2. Clone this repository:
    ```bash
-   git clone https://github.com/alfredodeza/rust-cli.git
+   git clone https://github.com/paiml/rust-cli.git
    cd rust-cli
    ```
 
@@ -140,6 +140,6 @@ cargo run -p datactl -- export data.json --format csv
 
 **Coursera Courses**
 
-- [Rust for Data Engineering Specialization](https://www.coursera.org/specializations/rust-for-data-engineering)
+- [Rust for Data Engineering Specialization](https://www.coursera.org/specializations/rust)
 - [MLOps Machine Learning Operations Specialization](https://www.coursera.org/specializations/mlops-machine-learning-duke)
 - [Linux and Bash for Data Engineering](https://www.coursera.org/learn/linux-and-bash-for-data-engineering-duke)
